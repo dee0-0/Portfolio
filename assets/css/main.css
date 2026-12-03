@@ -23,9 +23,20 @@ button, input, textarea, select { font: inherit; }
 button { color: inherit; }
 ::selection { color: #fff; background: #000; }
 
-.film-base, .scroll-film, .film-scrim { position: fixed; inset: 0; width: 100%; height: 100%; }
+.film-base, .film, .film-lines, .film-scrim { position: fixed; inset: 0; width: 100%; height: 100%; }
 .film-base { z-index: -1; background: #000; }
-.scroll-film { z-index: 0; display: block; object-fit: cover; object-position: 50% 50%; opacity: 1; transform: none; pointer-events: none; }
+
+/* Scene stack. Six stills, each scaled and drifted by scroll position, crossfading into the
+   next. Doing it with transforms rather than a scrubbed video means seeking is free: there is
+   no decoder to wait for, so scrolling back up costs exactly what scrolling down costs. */
+.film { z-index: 0; overflow: hidden; pointer-events: none; }
+.film__layer {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 50%;
+  opacity: 0; will-change: transform, opacity;
+  transform: scale(var(--s, 1)) translate3d(var(--dx, 0), var(--dy, 0), 0);
+}
+.film-lines { z-index: 1; pointer-events: none; }
 
 /* Text legibility floor.
    Difference-blending white type against arbitrary footage has no contrast floor: it passes

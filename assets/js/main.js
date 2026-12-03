@@ -1,7 +1,8 @@
 import Lenis from "lenis";
 
 const root = document.documentElement;
-const film = document.querySelector("#scroll-film");
+const filmLayers = [...document.querySelectorAll(".film__layer")];
+const linesCanvas = document.querySelector("#film-lines");
 const menuButton = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector("#site-nav");
 const mainContent = document.querySelector("#main-content");
@@ -9,19 +10,20 @@ const sceneNodes = [...document.querySelectorAll(".track-section, .scene")];
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
-const lerp = (start, end, amount) => start + (end - start) * amount;
 
 let lenis = null;
-let filmDuration = 15;
-let targetFilmTime = 0;
-let smoothFilmTime = 0;
-let lastFilmWrite = 0;
 let frameRequested = false;
 
-// The playhead is intentionally unbounded. Only the value written to the video
-// is wrapped, so changing scroll direction always reverses through the same film.
-const FILM_PIXELS_PER_SECOND = 280;
-const FILM_WRITE_INTERVAL = 24;
+// How far each scene pushes in across its own stretch of scroll. The source stills are 1376px
+// wide, so past roughly 1.6x they start to soften — the drama comes from the crossfades and the
+// drift instead of from zoom depth.
+const SCENE_ZOOM = 0.58;
+// Sideways/vertical travel per scene, alternating direction so the camera never feels railed.
+const SCENE_DRIFT = 3.2;
+// Fraction of a scene spent handing over to the next one.
+const CROSSFADE = 0.34;
+
+const smoothstep = (t) => t * t * (3 - 2 * t);
 
 function createLenis() {
   if (reduceMotion.matches || lenis) return;
@@ -65,27 +67,97 @@ function setSceneProgress() {
   }
 }
 
-function writeFilmTime(now) {
-  if (!film || reduceMotion.matches || film.readyState < 1) return;
-  smoothFilmTime = lerp(smoothFilmTime, targetFilmTime, 0.22);
-  if (Math.abs(smoothFilmTime - targetFilmTime) < 0.008) smoothFilmTime = targetFilmTime;
+function renderFilm(progress) {
+  if (!filmLayers.length) return;
 
-  const cycle = Math.max(0.1, filmDuration - 0.08);
-  const wrappedFilmTime = ((smoothFilmTime % cycle) + cycle) % cycle;
-  if (now - lastFilmWrite >= FILM_WRITE_INTERVAL && Math.abs(film.currentTime - wrappedFilmTime) > 0.016) {
-    film.currentTime = wrappedFilmTime;
-    lastFilmWrite = now;
+  if (reduceMotion.matches) {
+    // No travel: show whichever scene belongs to this part of the page, flat.
+    const index = Math.min(filmLayers.length - 1, Math.floor(progress * filmLayers.length));
+    filmLayers.forEach((layer, i) => {
+      layer.style.opacity = i === index ? "1" : "0";
+      layer.style.setProperty("--s", "1");
+      layer.style.setProperty("--dx", "0px");
+      layer.style.setProperty("--dy", "0px");
+    });
+    return;
+  }
+
+  // Continuous position through the stack: 0 = first scene, N-1 = last.
+  const pos = progress * (filmLayers.length - 1);
+  const current = Math.min(filmLayers.length - 1, Math.floor(pos));
+  const t = pos - current;
+
+  // The handover only begins in the last third of a scene, so the incoming still never
+  // sits at half opacity over the outgoing one — that dip is what makes crossfades look cheap.
+  const handover = t <= 1 - CROSSFADE ? 0 : smoothstep((t - (1 - CROSSFADE)) / CROSSFADE);
+
+  for (let i = 0; i < filmLayers.length; i += 1) {
+    const layer = filmLayers[i];
+    let opacity = 0;
+    let travel = 0;
+
+    if (i === current) {
+      opacity = 1;
+      travel = t;
+    } else if (i === current + 1) {
+      opacity = handover;
+      // The arriving scene is already moving when it appears, so the eye reads one
+      // continuous push rather than a new picture being laid on top.
+      travel = handover * 0.18;
+    }
+
+    if (opacity === 0 && layer.style.opacity === "0") continue;
+
+    const eased = smoothstep(Math.min(1, travel));
+    const direction = i % 2 === 0 ? 1 : -1;
+    layer.style.opacity = opacity.toFixed(3);
+    layer.style.setProperty("--s", (1 + eased * SCENE_ZOOM).toFixed(4));
+    layer.style.setProperty("--dx", `${(eased - 0.5) * SCENE_DRIFT * direction}%`);
+    layer.style.setProperty("--dy", `${(eased - 0.5) * SCENE_DRIFT * 0.45 * -direction}%`);
   }
 }
 
-function update(now = performance.now()) {
+function renderLines(progress) {
+  if (!linesCanvas || reduceMotion.matches) return;
+  const ctx = linesCanvas.getContext("2d");
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = linesCanvas.clientWidth;
+  const h = linesCanvas.clientHeight;
+  if (linesCanvas.width !== w * dpr || linesCanvas.height !== h * dpr) {
+    linesCanvas.width = w * dpr;
+    linesCanvas.height = h * dpr;
+  }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+
+  // Concentric arcs sweeping out from the centre of the frame, opening up as you travel.
+  // Cheap to draw, and it gives the stills a sense of motion they cannot have on their own.
+  const cx = w * 0.5;
+  const cy = h * 0.52;
+  const spread = Math.hypot(w, h) * 0.5;
+  ctx.lineWidth = 1;
+  for (let i = 0; i < 7; i += 1) {
+    const phase = (progress * 1.6 + i / 7) % 1;
+    const radius = spread * (0.18 + phase * 0.95);
+    const fade = Math.sin(phase * Math.PI);
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, -0.95, 0.95);
+    ctx.strokeStyle = `rgba(255, 150, 70, ${(fade * 0.13).toFixed(3)})`;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, Math.PI - 0.95, Math.PI + 0.95);
+    ctx.strokeStyle = `rgba(255, 255, 255, ${(fade * 0.07).toFixed(3)})`;
+    ctx.stroke();
+  }
+}
+
+function update() {
   frameRequested = false;
   const progress = documentProgress();
   root.style.setProperty("--scroll-progress", progress.toFixed(5));
-  targetFilmTime = Math.max(0, window.scrollY) / FILM_PIXELS_PER_SECOND;
   setSceneProgress();
-  writeFilmTime(now);
-  if (!reduceMotion.matches && Math.abs(smoothFilmTime - targetFilmTime) > 0.009) requestFrame();
+  renderFilm(progress);
+  renderLines(progress);
 }
 
 function requestFrame() {
@@ -95,23 +167,10 @@ function requestFrame() {
 }
 
 function prepareFilm() {
-  if (!film) return;
-  film.muted = true;
-  film.pause();
-  const ready = () => {
-    if (Number.isFinite(film.duration) && film.duration > 0) filmDuration = film.duration;
-    film.pause();
-    smoothFilmTime = Math.max(0, window.scrollY) / FILM_PIXELS_PER_SECOND;
-    targetFilmTime = smoothFilmTime;
-    if (!reduceMotion.matches) {
-      const cycle = Math.max(0.1, filmDuration - 0.08);
-      film.currentTime = smoothFilmTime % cycle;
-    }
-    requestFrame();
-  };
-  if (film.readyState >= 1) ready();
-  else film.addEventListener("loadedmetadata", ready, { once: true });
-  film.addEventListener("play", () => film.pause());
+  // Repaint once each still lands, so a slow connection never leaves a gap mid-crossfade.
+  for (const layer of filmLayers) {
+    if (!layer.complete) layer.addEventListener("load", requestFrame, { once: true });
+  }
 }
 
 function setMenu(open) {
@@ -174,8 +233,7 @@ setInterval(updateBernTime, 30_000);
 reduceMotion.addEventListener("change", () => {
   if (reduceMotion.matches) {
     destroyLenis();
-    film?.pause();
-    if (film?.readyState >= 1) film.currentTime = 0;
+    requestFrame();
   } else {
     createLenis();
     requestFrame();
