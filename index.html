@@ -7,8 +7,16 @@
     <meta name="color-scheme" content="dark" />
     <title>Dee Wittwer | Full-Stack Developer in Bern</title>
     <meta name="description" content="Portfolio of Dee Wittwer, a full-stack developer and application development apprentice at Swiss Post in Bern." />
-    <link rel="canonical" href="https://dee-wittwer-portfolio.dee0-0.chatgpt.site" />
+    <!-- TODO: once a real domain is live, add <link rel="canonical"> and og:url, and set "url" in the JSON-LD below. -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Dee Wittwer | Full-Stack Developer in Bern" />
+    <meta property="og:description" content="Full-stack developer and application development apprentice at Swiss Post in Bern." />
+    <meta property="og:locale" content="en_GB" />
+    <!-- TODO: add og:image — a real 1200x630 PNG at /og.png. Without it, shared links render as a bare text card. -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Dee Wittwer | Full-Stack Developer in Bern" />
+    <meta name="twitter:description" content="Full-stack developer and application development apprentice at Swiss Post in Bern." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -21,7 +29,6 @@
         "name": "Dee Wittwer",
         "jobTitle": "Full-Stack Developer",
         "email": "mailto:wittwerdee@gmail.com",
-        "url": "https://dee-wittwer-portfolio.dee0-0.chatgpt.site",
         "sameAs": ["https://github.com/dee0-0", "https://www.linkedin.com/in/deewittwer-30719a323"],
         "worksFor": { "@type": "Organization", "name": "Die Schweizerische Post" },
         "homeLocation": { "@type": "Place", "name": "Bern, Switzerland" }
@@ -31,6 +38,7 @@
   <body>
     <div class="film-base" aria-hidden="true"></div>
     <video class="scroll-film" id="scroll-film" src="/media/dee-portfolio-scroll.mp4" muted autoplay loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+    <div class="film-scrim" aria-hidden="true"></div>
 
     <a class="skip-link" href="#main-content">Skip to content</a>
 
@@ -45,15 +53,15 @@
       <span class="frame-grid__cross frame-grid__cross--br"></span>
     </div>
 
-    <header class="site-header blend" aria-label="Primary navigation">
+    <header class="site-header">
       <a class="brand" href="#top" aria-label="Dee Wittwer, back to top">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8h12.5c10.8 0 17.5 5.7 17.5 16s-6.7 16-17.5 16H6V8Z" /><path d="M16 8v32M16 24h25M28 8l7 32L42 8" /></svg>
         <span>Dee Wittwer</span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Portfolio sections">
-        <a href="#about">About</a><a href="#stack">Stack</a><a href="#work">Work</a><a href="#experience">Experience</a>
+        <a href="#about">About</a><a href="#stack">Stack</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
       </nav>
-      <a class="header-contact" href="mailto:wittwerdee@gmail.com"><span>Start a conversation</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg></a>
+      <a class="header-contact" href="mailto:wittwerdee@gmail.com" aria-label="Email Dee Wittwer"><span class="header-contact__label">Start a conversation</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
     </header>
 
@@ -71,7 +79,7 @@
           <div class="hero__aside blend">
             <p class="micro-label">Working equation</p>
             <p class="hero__equation">Frontend + Backend + Care = Full Stack</p>
-            <div class="hero__meta"><span>STATUS / OPEN TO SELECTED WORK</span><span>BERN / <b data-local-time>--:--</b></span></div>
+            <div class="hero__meta"><span>STATUS / OPEN TO FREELANCE WORK</span><span>BERN / <b data-local-time aria-live="polite">--:--</b></span></div>
           </div>
           <a class="scroll-cue blend" href="#about"><span>Scroll to play the film</span><svg viewBox="0 0 18 28" aria-hidden="true"><path d="M9 1v24M2 18l7 7 7-7" /></svg></a>
         </div>
@@ -85,7 +93,7 @@
             <div class="about-copy">
               <p>I have Swiss, Thai and Chinese roots and I am based near Bern. Since August 2024, I have been training as an application developer at Swiss Post. In August 2025, I moved into a full-stack developer role alongside the apprenticeship.</p>
               <p>Away from the editor, I cook, play football, read, look for new food spots, follow streetwear and anime, and keep a close eye on where AI is going next.</p>
-              <div class="about-status"><span>NOW</span><strong>Applikationsentwickler EFZ / Full-Stack Developer</strong><small>Die Schweizerische Post, Bern</small></div>
+              <div class="about-status"><span>NOW</span><strong><span lang="de">Applikationsentwickler EFZ</span> / Full-Stack Developer</strong><small lang="de">Die Schweizerische Post, Bern</small></div>
             </div>
           </div>
           <p class="scene-word blend" aria-hidden="true">BETWEEN</p>
@@ -125,12 +133,12 @@
             <ul aria-label="Technologies"><li>React 19</li><li>TypeScript</li><li>Tailwind</li><li>Framer Motion</li></ul><span class="project__link">View repository <b>↗</b></span>
           </a>
           <a class="project reveal" href="https://github.com/dee0-0/Portfolio" target="_blank" rel="noopener noreferrer">
-            <span class="project__number">02 / 04</span><div class="project__body"><p class="project__kind">Current build / Portfolio</p><h3>Portfolio</h3><p>The site you are viewing. One continuous film, tied to scroll, with an editorial layout built to stay clear without covering the footage.</p></div>
+            <span class="project__number">02 / 04</span><div class="project__body"><p class="project__kind">Current build / Portfolio</p><h3>Portfolio</h3><p>The site you are viewing. A background film scrubbed by scroll position, with an editorial layout over it. Vanilla JavaScript on Vite, no framework.</p></div>
             <ul aria-label="Technologies"><li>Vite</li><li>JavaScript</li><li>CSS</li><li>Lenis</li></ul><span class="project__link">View repository <b>↗</b></span>
           </a>
           <a class="project reveal" href="https://github.com/dee0-0/my-first-static-web-app" target="_blank" rel="noopener noreferrer">
             <span class="project__number">03 / 04</span><div class="project__body"><p class="project__kind">Learning archive / Web</p><h3>First static web app</h3><p>An early static web experiment kept public as part of the path from first pages to complete full-stack builds.</p></div>
-            <ul aria-label="Technologies"><li>HTML</li><li>Static web</li></ul><span class="project__link">View repository <b>↗</b></span>
+            <ul aria-label="Technologies"><li>HTML</li><li>CSS</li></ul><span class="project__link">View repository <b>↗</b></span>
           </a>
           <a class="project reveal" href="https://github.com/dee0-0/frontend" target="_blank" rel="noopener noreferrer">
             <span class="project__number">04 / 04</span><div class="project__body"><p class="project__kind">Practice repository / CSS</p><h3>Frontend studies</h3><p>A compact CSS and Git practice repository that documents the fundamentals behind the larger projects.</p></div>
@@ -145,10 +153,10 @@
           <div class="experience-layout blend">
             <div class="experience-heading"><p class="micro-label">Bern / 2024 to now</p><h2 id="experience-title">Learning in public.<br /><em>Shipping at work.</em></h2></div>
             <ol class="timeline">
-              <li style="--start: 0.03"><time>08 / 2025 — PRESENT</time><div><h3>Full-Stack Developer</h3><p>Die Schweizerische Post, Bern</p></div></li>
-              <li style="--start: 0.24"><time>08 / 2024 — PRESENT</time><div><h3>Applikationsentwickler EFZ</h3><p>Die Schweizerische Post, Wankdorffeld</p></div></li>
-              <li style="--start: 0.48"><time>08 / 2024 — 07 / 2028</time><div><h3>Informatiker EFZ Applikationsentwicklung</h3><p>gibb Berufsfachschule Bern</p></div></li>
-              <li style="--start: 0.7"><time>08 / 2024 — 07 / 2028</time><div><h3>Berufsmaturität TALS</h3><p>gibb Berufsfachschule Bern</p></div></li>
+              <li style="--start: 0.03"><time>08 / 2025 — PRESENT</time><div><h3>Full-Stack Developer</h3><p lang="de">Die Schweizerische Post, Bern</p></div></li>
+              <li style="--start: 0.24"><time>08 / 2024 — PRESENT</time><div><h3 lang="de">Applikationsentwickler EFZ</h3><p lang="de">Die Schweizerische Post, Wankdorffeld</p></div></li>
+              <li style="--start: 0.48"><time>08 / 2024 — 07 / 2028</time><div><h3 lang="de">Informatiker EFZ Applikationsentwicklung</h3><p lang="de">gibb Berufsfachschule Bern</p></div></li>
+              <li style="--start: 0.7"><time>08 / 2024 — 07 / 2028</time><div><h3 lang="de">Berufsmaturität TALS</h3><p lang="de">gibb Berufsfachschule Bern</p></div></li>
             </ol>
           </div>
           <p class="scene-word scene-word--experience blend" aria-hidden="true">BERN</p>
@@ -158,10 +166,10 @@
       <section class="contact" id="contact" data-section="contact" aria-labelledby="contact-title">
         <div class="contact__inner blend">
           <div class="chapter-label"><span>05</span><p>One clear next step</p></div>
-          <p class="micro-label">Available for selected freelance work</p>
+          <p class="micro-label">Available for freelance work</p>
           <h2 id="contact-title">Have a useful problem?<br /><em>Let’s make it work.</em></h2>
           <a class="contact__mail" href="mailto:wittwerdee@gmail.com"><span>wittwerdee@gmail.com</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 41 41 7M14 7h27v27" /></svg></a>
-          <div class="contact__footer"><p>Dee Wittwer © 2026<br />Built in Bern.</p><nav aria-label="Social links"><a href="https://github.com/dee0-0" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/deewittwer-30719a323" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="#top">Back to top ↑</a></nav></div>
+          <footer class="contact__footer"><p>Dee Wittwer © 2026<br />Built in Bern.</p><nav aria-label="Social links"><a href="https://github.com/dee0-0" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/deewittwer-30719a323" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="#top">Back to top ↑</a></nav></footer>
         </div>
       </section>
     </main>

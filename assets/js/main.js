@@ -4,6 +4,7 @@ const root = document.documentElement;
 const film = document.querySelector("#scroll-film");
 const menuButton = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector("#site-nav");
+const mainContent = document.querySelector("#main-content");
 const sceneNodes = [...document.querySelectorAll(".track-section, .scene")];
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -56,7 +57,12 @@ function sceneProgress(node) {
 }
 
 function setSceneProgress() {
-  for (const node of sceneNodes) node.style.setProperty("--p", sceneProgress(node).toFixed(4));
+  // Read every rect before writing any. Interleaving the two forced a synchronous layout
+  // per scene, so a four-scene page paid for four layouts on every scroll frame.
+  const progress = sceneNodes.map(sceneProgress);
+  for (let i = 0; i < sceneNodes.length; i += 1) {
+    sceneNodes[i].style.setProperty("--p", progress[i].toFixed(4));
+  }
 }
 
 function writeFilmTime(now) {
@@ -113,6 +119,9 @@ function setMenu(open) {
   menuButton?.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
   siteNav?.classList.toggle("is-open", open);
   document.body.classList.toggle("menu-open", open);
+  // opacity:0 + pointer-events:none hides main from sight and mouse but not from Tab, so
+  // focus used to walk straight out of the open menu into invisible links.
+  if (mainContent) mainContent.inert = open;
 }
 
 menuButton?.addEventListener("click", () => setMenu(menuButton.getAttribute("aria-expanded") !== "true"));
