@@ -23,7 +23,7 @@ button, input, textarea, select { font: inherit; }
 button { color: inherit; }
 ::selection { color: #fff; background: #000; }
 
-.film-base, .film, .film-lines, .film-scrim { position: fixed; inset: 0; width: 100%; height: 100%; }
+.film-base, .film, .film-dissolve, .film-lines, .film-scrim { position: fixed; inset: 0; width: 100%; height: 100%; }
 .film-base { z-index: -1; background: #000; }
 
 /* Scene stack. Six stills, each scaled and drifted by scroll position, crossfading into the
@@ -36,7 +36,9 @@ button { color: inherit; }
   opacity: 0; will-change: transform, opacity;
   transform: scale(var(--s, 1)) translate3d(var(--dx, 0), var(--dy, 0), 0);
 }
-.film-lines { z-index: 1; pointer-events: none; }
+/* Carries the outgoing scene while it breaks apart, so it sits above the arriving one. */
+.film-dissolve { z-index: 1; pointer-events: none; }
+.film-lines { z-index: 2; pointer-events: none; }
 
 /* Text legibility floor.
    Difference-blending white type against arbitrary footage has no contrast floor: it passes
@@ -133,6 +135,24 @@ body.menu-open main { opacity: 0; pointer-events: none; }
 .stack-list { margin: 0; }
 .stack-list > div { display: grid; grid-template-columns: minmax(150px, .38fr) 1fr; gap: 28px; align-items: baseline; padding: clamp(18px, 2.25vh, 28px) 0; border-top: 1px solid currentColor; opacity: clamp(.8, calc((var(--p) - (var(--delay) * .06)) * 3.8), 1); transform: translate3d(calc((.5 - var(--p)) * var(--shift)), 0, 0); }
 .stack-list > div:last-child { border-bottom: 1px solid currentColor; }
+
+/* Depth carousel. Wide screens only: below that the rows stay a plain list, because a ring
+   in perspective needs room and a phone has none. Nothing is hidden at any depth, only
+   pushed back — a skills list that cannot be scanned at a glance is worse than a flat one. */
+@media (min-width: 1000px) {
+  .stack-list.is-ring { position: relative; height: 332px; perspective: 1250px; }
+  .stack-list.is-ring > div {
+    position: absolute; left: 0; right: 0; top: 50%;
+    margin: 0; padding: 14px 0; border-top: 1px solid currentColor;
+    transform-origin: 50% 50%;
+    transform: translate3d(var(--rx, 0px), var(--ry, 0px), var(--rz, 0px)) scale(var(--rs, 1));
+    filter: blur(var(--rb, 0px));
+    opacity: var(--ro, 1);
+    will-change: transform, filter, opacity;
+  }
+  .stack-list.is-ring > div:last-child { border-bottom: 0; }
+  .stack-list.is-ring dd { transition: color .4s var(--ease); }
+}
 .stack-list dt { font-family: var(--mono); font-size: var(--micro); letter-spacing: .18em; text-transform: uppercase; }
 .stack-list dd { margin: 0; font-family: var(--serif); font-size: clamp(21px, 2.45vw, 38px); line-height: 1.05; }
 .scene-word--stack { left: auto; right: -4vw; font-size: clamp(90px, 16vw, 270px); }
