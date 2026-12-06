@@ -3,3 +3,6 @@ dist/
 tmp/
 *.local
 .DS_Store
+.idea/
+.vscode/
+Thumbs.db
