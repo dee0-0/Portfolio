@@ -426,3 +426,129 @@ body.menu-open main { opacity: 0; pointer-events: none; }
 .legal p { margin: 0 0 14px; font-size: 15px; line-height: 1.72; opacity: .9; }
 .legal code { font-family: var(--mono); font-size: .9em; }
 .legal__footer { margin-top: 72px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.22); font-family: var(--mono); font-size: var(--micro); letter-spacing: .14em; text-transform: uppercase; opacity: .72; }
+
+/* ---------------------------------------------------------------------------------------------
+   Pointer.
+   Fine pointers only, and never under reduced motion: the `has-cursor` class is added by JS
+   only when both hold, so touch devices, keyboard-only sessions and a failed script all keep
+   the native cursor. The ring box changes size on state change rather than being scaled, which
+   keeps the border a hairline at every size instead of fattening with the transform.
+   --------------------------------------------------------------------------------------------- */
+.cursor, .cursor > * { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor, html.has-cursor * { cursor: none; }
+  html.has-cursor .cursor, html.has-cursor .cursor > * { display: block; }
+}
+
+/* Carries state classes and the shared position variables only; its three parts are each
+   fixed, so the wrapper itself is kept out of the flow. */
+.cursor { position: fixed; left: 0; top: 0; width: 0; height: 0; --ring-w: 34px; --ring-h: 34px; --ring-r: 50%; --press: 1; }
+
+.cursor__ring, .cursor__dot, .cursor__label {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .28s ease;
+}
+.cursor.is-on .cursor__ring, .cursor.is-on .cursor__dot { opacity: 1; }
+
+.cursor__ring {
+  width: var(--ring-w);
+  height: var(--ring-h);
+  border: 1px solid rgba(255, 255, 255, .78);
+  border-radius: var(--ring-r);
+  will-change: transform, width, height;
+  /* Both translations are pure, so order does not matter: the -50% keeps the ring centred on
+     the pointer at whatever size the current state gives it. */
+  transform: translate3d(var(--tx, -200px), var(--ty, -200px), 0) translate(-50%, -50%) scale(var(--press));
+  transition: opacity .28s ease, width .45s var(--ease), height .45s var(--ease), border-radius .45s var(--ease),
+              border-color .3s ease, background-color .3s ease, transform .22s var(--ease);
+}
+
+.cursor__dot {
+  width: 5px;
+  height: 5px;
+  background: #fff;
+  border-radius: 50%;
+  will-change: transform;
+  transform: translate3d(var(--px, -200px), var(--py, -200px), 0) translate(-50%, -50%);
+}
+
+.cursor__label {
+  font: var(--micro)/1 var(--mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  transform: translate3d(var(--tx, -200px), var(--ty, -200px), 0) translate(-50%, -50%) scale(.82);
+  transition: opacity .28s ease, transform .4s var(--ease);
+}
+
+/* Anything clickable: the ring opens and the dot gets out of the way. */
+.cursor.is-link { --ring-w: 54px; --ring-h: 54px; }
+.cursor.is-link .cursor__ring { border-color: #fff; background: rgba(255, 255, 255, .1); }
+.cursor.is-link .cursor__dot { opacity: 0; }
+
+/* A labelled target names the action instead of leaving the ring to imply it. The disc is
+   solid rather than tinted: white-on-white over the body copy underneath left both the word
+   and the paragraph unreadable, and inverting to black on white puts the label at 21:1 over
+   whatever the scene behind it happens to be doing. */
+.cursor.is-label { --ring-w: 100px; --ring-h: 100px; }
+.cursor.is-label .cursor__ring { border-color: #fff; background: #fff; }
+.cursor.is-label .cursor__dot { opacity: 0; }
+.cursor.is-label .cursor__label { color: #000; }
+.cursor.is-on.is-label .cursor__label { opacity: 1; transform: translate3d(var(--tx), var(--ty), 0) translate(-50%, -50%) scale(1); }
+
+/* Body copy. Hiding the native cursor also hides the caret that says text is selectable, so
+   the ring becomes one. */
+.cursor.is-text { --ring-w: 1px; --ring-h: 26px; --ring-r: 0; }
+.cursor.is-text .cursor__ring { border-color: transparent; background: #fff; }
+.cursor.is-text .cursor__dot { opacity: 0; }
+
+.cursor.is-down { --press: .84; }
+
+/* ---------------------------------------------------------------------------------------------
+   Hover feedback on the work rows. The separators sit at a third of full white and the hovered
+   row draws its own at full strength, so the active row gains weight rather than the others
+   losing legibility. Dimming the siblings instead would drop body copy under the AA floor the
+   scrim exists to guarantee.
+   --------------------------------------------------------------------------------------------- */
+.project { border-top-color: rgba(255, 255, 255, .34); }
+.project:last-child { border-bottom-color: rgba(255, 255, 255, .34); }
+.project::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 1px;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .75s var(--ease);
+}
+.project:hover::after { transform: scaleX(1); }
+.project__number { transition: opacity .4s ease; }
+.project:hover .project__number { opacity: 1; }
+
+.brand svg { transition: transform .5s var(--ease); }
+.brand:hover svg { transform: scale(1.09); }
+
+.contact__footer a, .legal a {
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(255, 255, 255, .45);
+  transition: text-decoration-color .25s ease, text-decoration-thickness .25s ease;
+}
+.contact__footer a:hover, .legal a:hover { text-decoration-color: #fff; text-decoration-thickness: 2px; }
+
+/* Tapping can leave :hover stuck on the tapped row, which would strand the sweep drawn. This
+   has to sit after the rules above: same specificity, so source order decides. */
+@media (hover: none) {
+  .project:hover::after { transform: scaleX(0); }
+  .project:hover .project__number { opacity: .85; }
+  .brand:hover svg { transform: none; }
+}

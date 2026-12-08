@@ -1,4 +1,5 @@
 import Lenis from "lenis";
+import "./cursor.js";
 
 const root = document.documentElement;
 const filmLayers = [...document.querySelectorAll(".film__layer")];

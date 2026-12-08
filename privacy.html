@@ -15,6 +15,11 @@
     <link rel="stylesheet" href="/assets/css/main.css" />
   </head>
   <body>
+    <div class="cursor" id="cursor" aria-hidden="true">
+      <span class="cursor__ring"></span>
+      <span class="cursor__label"></span>
+      <span class="cursor__dot"></span>
+    </div>
     <div class="film-base" aria-hidden="true"></div>
     <main class="legal">
       <a class="legal__back" href="/">&larr;&nbsp;&nbsp;Back to the portfolio</a>
@@ -47,5 +52,6 @@
 
       <p class="legal__footer">Dee Wittwer &copy; 2026 &nbsp;/&nbsp; <a href="/terms.html">Terms of Use</a></p>
     </main>
+    <script type="module" src="/assets/js/cursor.js"></script>
   </body>
 </html>
