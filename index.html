@@ -19,7 +19,7 @@
     <meta name="twitter:description" content="Full-stack developer and application development apprentice at Swiss Post in Bern." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Modak&display=swap" rel="stylesheet" />
     <script>document.documentElement.classList.add("js");</script>
     <link rel="stylesheet" href="/assets/css/main.css" />
     <script type="application/ld+json">
@@ -36,18 +36,7 @@
     </script>
   </head>
   <body>
-    <div class="film-base" aria-hidden="true"></div>
-    <div class="film" id="film" aria-hidden="true">
-      <img class="film__layer" src="/media/scenes/01-kitchen.webp" alt="" fetchpriority="high" decoding="async" />
-      <img class="film__layer" src="/media/scenes/02-wok.webp" alt="" decoding="async" />
-      <img class="film__layer" src="/media/scenes/03-spices.webp" alt="" decoding="async" />
-      <img class="film__layer" src="/media/scenes/04-knives.webp" alt="" decoding="async" />
-      <img class="film__layer" src="/media/scenes/05-pot.webp" alt="" decoding="async" />
-      <img class="film__layer" src="/media/scenes/06-table.webp" alt="" decoding="async" />
-    </div>
-    <canvas class="film-dissolve" id="film-dissolve" aria-hidden="true"></canvas>
-    <canvas class="film-lines" id="film-lines" aria-hidden="true"></canvas>
-    <div class="film-scrim" aria-hidden="true"></div>
+    <canvas class="water" id="water" aria-hidden="true"></canvas>
 
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="cursor" id="cursor" aria-hidden="true">
@@ -79,30 +68,30 @@
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
     </header>
 
-    <div class="scroll-progress blend" aria-hidden="true"><span></span></div>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
 
     <main id="main-content">
       <section class="hero track-section" id="top" data-section="top" aria-labelledby="hero-title">
         <div class="hero__sticky">
-          <p class="folio-label blend">Portfolio / 2026</p>
-          <div class="hero__copy blend">
+          <p class="folio-label">Portfolio / 2026</p>
+          <div class="hero__copy">
             <p class="hero__eyebrow">Full-stack developer / Bern, Switzerland</p>
             <h1 id="hero-title"><span>I build software</span><span><em>that holds up.</em></span></h1>
             <p class="hero__lede">Apprentice by title. Full-stack in practice at Swiss Post, working from interface decisions to backend logic and the details that make both reliable.</p>
           </div>
-          <div class="hero__aside blend">
+          <div class="hero__aside">
             <p class="micro-label">Working equation</p>
             <p class="hero__equation">Frontend + Backend + Care = Full Stack</p>
             <div class="hero__meta"><span>STATUS / OPEN TO FREELANCE WORK</span><span>BERN / <b data-local-time aria-live="polite">--:--</b></span></div>
           </div>
-          <a class="scroll-cue blend" href="#about"><span>Scroll to play the film</span><svg viewBox="0 0 18 28" aria-hidden="true"><path d="M9 1v24M2 18l7 7 7-7" /></svg></a>
+          <a class="scroll-cue" href="#about"><span>Scroll</span><svg viewBox="0 0 18 28" aria-hidden="true"><path d="M9 1v24M2 18l7 7 7-7" /></svg></a>
         </div>
       </section>
 
       <section class="scene scene--about" id="about" data-section="about" aria-labelledby="about-title">
         <div class="scene__sticky">
-          <div class="chapter-label blend"><span>01</span><p>The person behind the code</p></div>
-          <div class="about-layout blend">
+          <div class="chapter-label"><span>01</span><p>The person behind the code</p></div>
+          <div class="about-layout">
             <h2 id="about-title" class="about-title"><span>I grew up between cultures.</span><span>I build between layers.</span></h2>
             <div class="about-copy">
               <p>I have Swiss, Thai and Chinese roots and I am based near Bern. Since August 2024, I have been training as an application developer at Swiss Post. In August 2025, I moved into a full-stack developer role alongside the apprenticeship.</p>
@@ -110,14 +99,14 @@
               <div class="about-status"><span>NOW</span><strong><span lang="de">Applikationsentwickler EFZ</span> / Full-Stack Developer</strong><small lang="de">Die Schweizerische Post, Bern</small></div>
             </div>
           </div>
-          <p class="scene-word blend" aria-hidden="true">BETWEEN</p>
+          <p class="scene-word" aria-hidden="true">BETWEEN</p>
         </div>
       </section>
 
       <section class="scene scene--stack" id="stack" data-section="stack" aria-labelledby="stack-title">
         <div class="scene__sticky">
-          <div class="chapter-label blend"><span>02</span><p>Tools I reach for</p></div>
-          <div class="stack-layout blend">
+          <div class="chapter-label"><span>02</span><p>Tools I reach for</p></div>
+          <div class="stack-layout">
             <div class="stack-intro">
               <p class="micro-label">Top skills / C# · TypeScript · Java</p>
               <h2 id="stack-title">The whole request,<br /><em>not just one layer.</em></h2>
@@ -131,23 +120,23 @@
               <div style="--shift: -8vw; --delay: 4"><dt>Cloud &amp; design</dt><dd>Azure, Git, Figma</dd></div>
             </dl>
           </div>
-          <p class="scene-word scene-word--stack blend" aria-hidden="true">FULL STACK</p>
+          <p class="scene-word scene-word--stack" aria-hidden="true">FULL STACK</p>
         </div>
       </section>
 
       <section class="work" id="work" data-section="work" aria-labelledby="work-title">
-        <div class="work__intro blend">
+        <div class="work__intro">
           <div class="chapter-label"><span>03</span><p>Selected public work</p></div>
           <h2 id="work-title">Things I have<br /><em>put into the world.</em></h2>
           <p>A small public archive of experiments, interfaces and the learning trail behind them.</p>
         </div>
-        <div class="project-list blend">
+        <div class="project-list">
           <a class="project reveal" data-cursor-label="View repo" href="https://github.com/dee0-0/aeon-studio" target="_blank" rel="noopener noreferrer">
             <span class="project__number">01 / 04</span><div class="project__body"><p class="project__kind">Featured project / TypeScript</p><h3>Aeon Studio</h3><p>A cinematic agency landing page with scroll-linked type, sticky project cards, responsive motion and a component-led React architecture.</p></div>
             <ul aria-label="Technologies"><li>React 19</li><li>TypeScript</li><li>Tailwind</li><li>Framer Motion</li></ul><span class="project__link">View repository <b>↗</b></span>
           </a>
           <a class="project reveal" data-cursor-label="View repo" href="https://github.com/dee0-0/Portfolio" target="_blank" rel="noopener noreferrer">
-            <span class="project__number">02 / 04</span><div class="project__body"><p class="project__kind">Current build / Portfolio</p><h3>Portfolio</h3><p>The site you are viewing. A background film scrubbed by scroll position, with an editorial layout over it. Vanilla JavaScript on Vite, no framework.</p></div>
+            <span class="project__number">02 / 04</span><div class="project__body"><p class="project__kind">Current build / Portfolio</p><h3>Portfolio</h3><p>The site you are viewing. The background is a wave simulation rather than a picture: it stays black until the pointer drags a wake through it. Vanilla JavaScript on Vite, no framework.</p></div>
             <ul aria-label="Technologies"><li>Vite</li><li>JavaScript</li><li>CSS</li><li>Lenis</li></ul><span class="project__link">View repository <b>↗</b></span>
           </a>
           <a class="project reveal" data-cursor-label="View repo" href="https://github.com/dee0-0/my-first-static-web-app" target="_blank" rel="noopener noreferrer">
@@ -163,8 +152,8 @@
 
       <section class="scene scene--experience" id="experience" data-section="experience" aria-labelledby="experience-title">
         <div class="scene__sticky">
-          <div class="chapter-label blend"><span>04</span><p>Experience &amp; education</p></div>
-          <div class="experience-layout blend">
+          <div class="chapter-label"><span>04</span><p>Experience &amp; education</p></div>
+          <div class="experience-layout">
             <div class="experience-heading"><p class="micro-label">Bern / 2024 to now</p><h2 id="experience-title">Learning in public.<br /><em>Shipping at work.</em></h2></div>
             <ol class="timeline">
               <li style="--start: 0.03"><time>08 / 2025 — PRESENT</time><div><h3>Full-Stack Developer</h3><p lang="de">Die Schweizerische Post, Bern</p></div></li>
@@ -173,12 +162,12 @@
               <li style="--start: 0.7"><time>08 / 2024 — 07 / 2028</time><div><h3 lang="de">Berufsmaturität TALS</h3><p lang="de">gibb Berufsfachschule Bern</p></div></li>
             </ol>
           </div>
-          <p class="scene-word scene-word--experience blend" aria-hidden="true">BERN</p>
+          <p class="scene-word scene-word--experience" aria-hidden="true">BERN</p>
         </div>
       </section>
 
       <section class="contact" id="contact" data-section="contact" aria-labelledby="contact-title">
-        <div class="contact__inner blend">
+        <div class="contact__inner">
           <div class="chapter-label"><span>05</span><p>One clear next step</p></div>
           <p class="micro-label">Available for freelance work</p>
           <h2 id="contact-title">Have a useful problem?<br /><em>Let’s make it work.</em></h2>
