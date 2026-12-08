@@ -1,5 +1,6 @@
 import Lenis from "lenis";
 import "./cursor.js";
+import "./nav.js";
 import "./water.js";
 
 const root = document.documentElement;

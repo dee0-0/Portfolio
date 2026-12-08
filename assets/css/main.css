@@ -8,7 +8,7 @@
   --mono: "DM Mono", Consolas, monospace;
   --paper: #fff;
   --ink: #000;
-  --edge: clamp(20px, 3.25vw, 58px);
+  --edge: clamp(18px, 2.6vw, 44px);
   --header-inset: calc(var(--edge) + clamp(18px, 2.2vw, 34px));
   --header-h: 78px;
   --ease: cubic-bezier(.16, 1, .3, 1);
@@ -38,44 +38,42 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 1; pointer-events
   background: radial-gradient(135% 95% at 50% 46%, transparent 30%, rgba(0, 0, 0, .62) 100%); }
 
 
-.skip-link { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 12px 16px; color: #000; background: #fff; transform: translateY(-160%); transition: transform .2s; }
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 12px 18px; border-radius: 999px; color: #000; background: #fff; transform: translateY(-160%); transition: transform .2s; }
 .skip-link:focus { transform: none; }
 
-.frame-grid { position: fixed; inset: 0; z-index: 20; color: #fff; mix-blend-mode: difference; pointer-events: none; }
-.frame-grid__line { position: absolute; display: block; background: currentColor; opacity: .38; }
-.frame-grid__line--left, .frame-grid__line--right { top: 0; bottom: 0; width: 1px; }
-.frame-grid__line--left { left: var(--edge); }
-.frame-grid__line--right { right: var(--edge); }
-.frame-grid__line--top, .frame-grid__line--bottom { left: 0; right: 0; height: 1px; }
-.frame-grid__line--top { top: var(--header-h); }
-.frame-grid__line--bottom { bottom: 28px; }
-.frame-grid__cross { position: absolute; width: 17px; height: 17px; }
-.frame-grid__cross::before, .frame-grid__cross::after { content: ""; position: absolute; left: 50%; top: 50%; background: currentColor; opacity: .72; transform: translate(-50%, -50%); }
-.frame-grid__cross::before { width: 17px; height: 1px; }
-.frame-grid__cross::after { width: 1px; height: 17px; }
-.frame-grid__cross--tl { left: calc(var(--edge) - 8px); top: calc(var(--header-h) - 8px); }
-.frame-grid__cross--tr { right: calc(var(--edge) - 8px); top: calc(var(--header-h) - 8px); }
-.frame-grid__cross--bl { left: calc(var(--edge) - 8px); bottom: 20px; }
-.frame-grid__cross--br { right: calc(var(--edge) - 8px); bottom: 20px; }
-
 .site-header { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--header-h); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding-inline: var(--header-inset); color: #fff; }
-.brand { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; gap: 12px; font-family: var(--mono); font-size: var(--micro); letter-spacing: .16em; text-decoration: none; text-transform: uppercase; }
-.brand svg { width: 30px; height: 30px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.35; }
-.site-nav { display: flex; align-items: center; justify-content: center; gap: clamp(18px, 2.8vw, 48px); }
-.site-nav a, .header-contact { position: relative; font-family: var(--mono); font-size: var(--micro); letter-spacing: .14em; text-decoration: none; text-transform: uppercase; }
-.site-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .55s var(--ease); }
-.site-nav a:hover::after, .site-nav a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
-.header-contact { justify-self: end; display: inline-flex; align-items: center; gap: 11px; padding: 12px 14px; border: 1px solid currentColor; border-radius: 2px; transition: color .25s, background-color .25s; }
-.header-contact:hover { color: #000; background: #fff; }
-.header-contact svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; }
-.menu-toggle { display: none; justify-self: end; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.brand { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; gap: 11px; font-family: var(--display); font-size: 17px; letter-spacing: -.01em; text-decoration: none; text-transform: none; }
+.brand svg { width: 28px; height: 28px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform .5s var(--ease); }
+.brand:hover svg { transform: scale(1.09) rotate(-4deg); }
+
+/* The nav is a capsule that floats clear of the top edge rather than a row of labels ruled
+   off from the page. Round containers are a deliberate match for a display face this
+   inflated, not a default reach for pills: everything in the chrome shares the radius so
+   the header reads as one family with the type. */
+.site-nav { position: relative; display: flex; align-items: center; gap: 2px; padding: 5px; border: 1px solid rgba(255, 255, 255, .13); border-radius: 999px; background: rgba(10, 10, 10, .55); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.site-nav a { position: relative; z-index: 1; display: inline-flex; align-items: center; height: 34px; padding: 0 clamp(10px, 1.05vw, 17px); border-radius: 999px; color: rgba(255, 255, 255, .64); font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: -.005em; text-decoration: none; text-transform: none; white-space: nowrap; transition: color .22s ease; }
+.site-nav a:hover { color: #fff; }
+/* Set by assets/js/nav.js on whichever link the blob is currently under. The delay lands the
+   flip while the blob is arriving, so the label is never black on black mid-slide. */
+.site-nav a.is-lit { color: #000; transition: color .2s ease .17s; }
+
+.site-nav__blob { position: absolute; z-index: 0; top: 5px; left: 0; width: var(--bw, 0px); height: 34px; border-radius: 999px; background: #fff; opacity: 0; transform: translate3d(var(--bx, 0px), 0, 0); transition: transform .42s var(--ease), width .42s var(--ease), opacity .3s ease; }
+.site-nav.has-blob .site-nav__blob { opacity: 1; }
+/* No slide on the first placement, or it flies in from the left edge on load. */
+.site-nav.is-placing .site-nav__blob { transition: opacity .3s ease; }
+
+.header-contact { justify-self: end; display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 19px; border: 1px solid #fff; border-radius: 999px; background: #fff; color: #000; font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: -.005em; text-decoration: none; text-transform: none; white-space: nowrap; transition: color .3s var(--ease), background-color .3s var(--ease); }
+.header-contact:hover { color: #fff; background: transparent; }
+.header-contact svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; transition: transform .4s var(--ease); }
+.header-contact:hover svg { transform: translate(3px, -3px); }
+.menu-toggle { display: none; justify-self: end; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(255, 255, 255, .16); border-radius: 999px; background: rgba(10, 10, 10, .55); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); cursor: pointer; }
 .menu-toggle span { display: block; width: 25px; height: 1px; margin: 0 auto; background: currentColor; transition: transform .45s var(--ease); }
 .menu-toggle span + span { margin-top: 7px; }
 .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
 .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
 
-.scroll-progress { position: fixed; right: calc(var(--edge) - 1px); bottom: 28px; z-index: 41; width: 1px; height: calc(100svh - var(--header-h) - 28px); overflow: hidden; background: rgba(255, 255, 255, .22); }
-.scroll-progress span { display: block; width: 100%; height: 100%; background: #fff; transform: scaleY(var(--scroll-progress)); transform-origin: top; }
+.scroll-progress { position: fixed; right: calc(var(--edge) - 1px); bottom: 26px; z-index: 41; width: 3px; height: calc(100svh - var(--header-h) - 48px); overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, .15); }
+.scroll-progress span { display: block; width: 100%; height: 100%; border-radius: 999px; background: #fff; transform: scaleY(var(--scroll-progress)); transform-origin: top; }
 
 main { position: relative; z-index: 2; transition: opacity .35s ease; }
 body.menu-open main { opacity: 0; pointer-events: none; }
@@ -83,9 +81,9 @@ body.menu-open main { opacity: 0; pointer-events: none; }
 .hero { min-height: 185svh; }
 .hero__sticky, .scene__sticky { position: sticky; top: 0; height: 100svh; min-height: min(650px, 100svh); overflow: clip; }
 .folio-label, .hero__copy, .hero__aside, .scroll-cue { --hero-p: var(--p, 0); }
-.folio-label { position: absolute; top: calc(var(--header-h) + 30px); left: calc(var(--edge) + 30px); margin: 0; font-family: var(--mono); font-size: var(--micro); letter-spacing: .2em; text-transform: uppercase; opacity: calc(.95 - var(--hero-p) * 1.2); }
+.folio-label { position: absolute; top: calc(var(--header-h) + 30px); left: calc(var(--edge) + 30px); margin: 0; font-family: var(--mono); font-size: var(--micro); letter-spacing: .15em; text-transform: uppercase; opacity: calc(.95 - var(--hero-p) * 1.2); }
 .hero__copy { position: absolute; left: calc(var(--edge) + clamp(30px, 5vw, 92px)); bottom: clamp(126px, 18vh, 210px); width: min(76vw, 1160px); color: #fff; opacity: calc(1 - var(--hero-p) * 1.35); transform: translate3d(0, calc(var(--hero-p) * -100px), 0) scale(calc(1 - var(--hero-p) * .025)); transform-origin: left bottom; }
-.hero__eyebrow, .micro-label { margin: 0 0 19px; font-family: var(--mono); font-size: var(--micro); letter-spacing: .22em; line-height: 1.5; text-transform: uppercase; }
+.hero__eyebrow, .micro-label { margin: 0 0 19px; font-family: var(--mono); font-size: var(--micro); letter-spacing: .15em; line-height: 1.5; text-transform: uppercase; }
 .hero h1, .work__intro h2, .contact h2, .stack-intro h2, .experience-heading h2 { margin: 0; font-family: var(--display); font-weight: 400; letter-spacing: -.012em; }
 .hero h1 { font-size: clamp(42px, 7.2vw, 118px); line-height: .92; }
 .hero h1 span { display: block; }
@@ -111,7 +109,7 @@ body.menu-open main { opacity: 0; pointer-events: none; }
 .chapter-label { position: absolute; top: calc(var(--header-h) + 30px); left: calc(var(--edge) + 30px); display: flex; align-items: center; gap: 18px; font-family: var(--mono); font-size: var(--micro); letter-spacing: .17em; text-transform: uppercase; }
 .chapter-label span { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid currentColor; border-radius: 50%; }
 .chapter-label p { margin: 0; }
-.about-layout { position: absolute; inset: 19vh calc(var(--edge) + 9vw) 11vh calc(var(--edge) + 8vw); display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(280px, .55fr); align-items: center; gap: clamp(50px, 8vw, 150px); color: #fff; }
+.about-layout { position: absolute; inset: 19vh calc(var(--edge) + 5vw) 11vh calc(var(--edge) + 4.5vw); display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(280px, .55fr); align-items: center; gap: clamp(50px, 8vw, 150px); color: #fff; }
 .about-title { margin: 0; font-family: var(--display); font-size: clamp(38px, 5.4vw, 92px); font-weight: 400; letter-spacing: -.01em; line-height: .9; transform: translate3d(calc((var(--p) - .35) * -5vw), 0, 0); }
 .about-title span { display: block; }
 .about-title span:last-child { margin-left: clamp(16px, 7vw, 120px); }
@@ -126,7 +124,7 @@ body.menu-open main { opacity: 0; pointer-events: none; }
 .about-status strong { font-family: var(--sans); font-size: clamp(17px, 1.6vw, 25px); font-weight: 600; letter-spacing: -.015em; line-height: 1.15; }
 .scene-word { position: absolute; left: -2vw; bottom: -4vh; margin: 0; color: transparent; font-family: var(--sans); font-size: clamp(100px, 20vw, 340px); font-weight: 600; letter-spacing: -.08em; line-height: .72; -webkit-text-stroke: 1px #fff; opacity: .18; transform: translate3d(calc((var(--p) - .5) * 14vw), 0, 0); white-space: nowrap; }
 
-.stack-layout { position: absolute; inset: 18vh calc(var(--edge) + 8vw) 9vh calc(var(--edge) + 8vw); display: grid; grid-template-columns: .72fr 1.28fr; align-items: center; gap: clamp(50px, 8vw, 150px); color: #fff; }
+.stack-layout { position: absolute; inset: 18vh calc(var(--edge) + 4.5vw) 9vh calc(var(--edge) + 4.5vw); display: grid; grid-template-columns: .72fr 1.28fr; align-items: center; gap: clamp(50px, 8vw, 150px); color: #fff; }
 .stack-intro { align-self: center; }
 .stack-intro .micro-label { opacity: .85; }
 .stack-intro h2, .experience-heading h2 { font-size: clamp(32px, 4.5vw, 74px); line-height: .96; }
@@ -156,7 +154,7 @@ body.menu-open main { opacity: 0; pointer-events: none; }
 .stack-list dd { margin: 0; font-family: var(--sans); font-size: clamp(17px, 1.85vw, 29px); font-weight: 500; letter-spacing: -.015em; line-height: 1.15; }
 .scene-word--stack { left: auto; right: -4vw; font-size: clamp(90px, 16vw, 270px); }
 
-.work { display: grid; grid-template-columns: minmax(320px, .72fr) minmax(0, 1.28fr); min-height: 360svh; padding: 0 calc(var(--edge) + 8vw); gap: clamp(56px, 8vw, 140px); }
+.work { display: grid; grid-template-columns: minmax(320px, .72fr) minmax(0, 1.28fr); min-height: 360svh; padding: 0 calc(var(--edge) + 4.5vw); gap: clamp(56px, 8vw, 140px); }
 .work__intro { position: sticky; top: 0; align-self: start; height: 100svh; display: flex; flex-direction: column; justify-content: center; color: #fff; }
 .work__intro .chapter-label { position: static; margin-bottom: clamp(55px, 8vh, 100px); }
 .work__intro h2, .contact h2 { font-size: clamp(34px, 5vw, 82px); line-height: .96; }
@@ -172,12 +170,13 @@ body.menu-open main { opacity: 0; pointer-events: none; }
 .project:hover h3 { transform: translateX(16px); }
 .project__body > p:last-child { max-width: 550px; margin: 28px 0 0; font-size: 13px; line-height: 1.7; }
 .project ul { display: flex; flex-wrap: wrap; gap: 7px 16px; margin: 34px 0 0; padding: 0; list-style: none; opacity: .85; }
-.project__link { position: absolute; right: 0; bottom: 8vh; display: inline-flex; gap: 8px; align-items: center; }
+.project__link { position: absolute; right: 0; bottom: 8vh; display: inline-flex; gap: 9px; align-items: center; height: 38px; padding: 0 18px; border: 1px solid rgba(255, 255, 255, .32); border-radius: 999px; transition: color .35s var(--ease), background-color .35s var(--ease), border-color .35s var(--ease); }
+.project:hover .project__link { color: #000; border-color: #fff; background: #fff; }
 .project__link b { font-size: 14px; font-weight: 400; transition: transform .35s var(--ease); }
 .project:hover .project__link b { transform: translate(4px, -4px); }
 
 .scene--experience { min-height: 225svh; }
-.experience-layout { position: absolute; inset: 18vh calc(var(--edge) + 8vw) 8vh calc(var(--edge) + 8vw); display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: clamp(70px, 10vw, 170px); color: #fff; }
+.experience-layout { position: absolute; inset: 18vh calc(var(--edge) + 4.5vw) 8vh calc(var(--edge) + 4.5vw); display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: clamp(70px, 10vw, 170px); color: #fff; }
 .experience-heading .micro-label { opacity: .85; }
 .timeline { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
 .timeline li { display: grid; grid-template-columns: minmax(150px, .42fr) 1fr; gap: 24px; padding: clamp(18px, 2.5vh, 29px) 0; border-top: 1px solid currentColor; opacity: clamp(.8, calc((var(--p) - var(--start)) * 5), 1); transform: translate3d(calc((var(--start) - var(--p)) * 90px), 0, 0); }
@@ -188,7 +187,7 @@ body.menu-open main { opacity: 0; pointer-events: none; }
 .scene-word--experience { left: auto; right: 2vw; }
 
 .contact { min-height: 110svh; }
-.contact__inner { position: relative; min-height: 110svh; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--header-h) + 70px) calc(var(--edge) + 8vw) 72px; color: #fff; }
+.contact__inner { position: relative; min-height: 110svh; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--header-h) + 70px) calc(var(--edge) + 4.5vw) 72px; color: #fff; }
 /* In flow, not pinned. Absolutely positioned it is measured from the section, and the section
    is taller than the viewport, so at the end of the page the label rode up into the header and
    landed on top of the wordmark. The work intro already handles its label this way. */
@@ -202,7 +201,7 @@ body.menu-open main { opacity: 0; pointer-events: none; }
 .contact__footer p { margin: 0; }
 .contact__footer nav { display: flex; flex-wrap: wrap; gap: 22px; }
 .contact__footer a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 5px; }
-.noscript-note { position: fixed; left: 50%; bottom: 16px; z-index: 90; margin: 0; padding: 10px 14px; color: #000; background: #fff; font: var(--micro) var(--mono); transform: translateX(-50%); }
+.noscript-note { position: fixed; left: 50%; bottom: 16px; z-index: 90; margin: 0; padding: 10px 16px; border-radius: 999px; color: #000; background: #fff; font: var(--micro) var(--mono); transform: translateX(-50%); }
 /* A 1px currentColor ring inside a blended subtree was invisible on much of the footage.
    The dark halo keeps the white ring readable whatever is behind it. */
 :focus-visible { outline: 2px solid #fff; outline-offset: 4px; box-shadow: 0 0 0 6px rgba(0, 0, 0, .85); }
@@ -226,8 +225,10 @@ body.menu-open main { opacity: 0; pointer-events: none; }
   .site-nav { display: none; }
   .header-contact { margin-right: 55px; }
   .menu-toggle { display: block; position: absolute; right: var(--header-inset); }
-  .site-nav.is-open { position: fixed; inset: var(--header-h) 0 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 22px; padding: 10vh calc(var(--edge) + 10vw); overflow-y: auto; overscroll-behavior: contain; color: #fff; mix-blend-mode: difference; }
-  .site-nav.is-open a { display: flex; align-items: center; min-height: 48px; font-family: var(--display); font-size: clamp(30px, 6.4vw, 62px); letter-spacing: -.01em; text-transform: none; }
+  .site-nav.is-open { position: fixed; inset: var(--header-h) 0 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px; padding: 10vh calc(var(--edge) + 7vw); border: 0; border-radius: 0; background: rgba(6, 6, 6, .92); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); overflow-y: auto; overscroll-behavior: contain; color: #fff; }
+  .site-nav.is-open a { display: flex; align-items: center; height: auto; min-height: 48px; padding: 0; border-radius: 0; color: #fff; font-family: var(--display); font-size: clamp(30px, 6.4vw, 62px); font-weight: 400; letter-spacing: -.01em; text-transform: none; }
+  .site-nav.is-open a.is-lit { color: #fff; }
+  .site-nav.is-open .site-nav__blob { display: none; }
   .hero__aside { top: 18%; right: calc(var(--edge) + 45px); width: 260px; }
   .about-layout, .stack-layout, .experience-layout { right: calc(var(--edge) + 5vw); left: calc(var(--edge) + 5vw); }
   .about-layout { grid-template-columns: 1.2fr .8fr; }
@@ -241,12 +242,10 @@ body.menu-open main { opacity: 0; pointer-events: none; }
      in the chrome at all, so the email was ~14 viewports of scrolling away. */
   .brand span { display: none; }
   .brand { min-width: 44px; justify-content: center; }
-  .header-contact { min-width: 44px; min-height: 44px; gap: 0; padding: 0; justify-content: center; margin-right: 52px; }
+  .header-contact { width: 44px; min-width: 44px; height: 44px; gap: 0; padding: 0; justify-content: center; margin-right: 52px; }
   .header-contact__label { display: none; }
   .header-contact svg { width: 16px; height: 16px; }
   .brand svg { width: 27px; height: 27px; }
-  .frame-grid__line--bottom { bottom: 18px; }
-  .frame-grid__cross--bl, .frame-grid__cross--br { bottom: 10px; }
   .scroll-progress { right: calc(var(--edge) - 1px); bottom: 18px; height: calc(100svh - var(--header-h) - 18px); }
   .hero { min-height: 168svh; }
   .hero__sticky, .scene__sticky { min-height: min(580px, 100svh); }
@@ -326,7 +325,6 @@ body.menu-open main { opacity: 0; pointer-events: none; }
 /* Short screens use natural-height chapters so nothing is trapped below a fixed stage. */
 @media (max-height: 700px) {
   :root { --header-h: 64px; }
-  .frame-grid__line--top { top: var(--header-h); }
   .hero__sticky { min-height: 100svh; }
   .scene { min-height: auto; }
   .scene__sticky { position: relative; height: auto; min-height: 100svh; overflow: clip; }
@@ -419,8 +417,8 @@ body.menu-open main { opacity: 0; pointer-events: none; }
 /* Legal pages. Plain documents on the same tokens as the site, no scroll machinery. */
 .legal { max-width: 68ch; margin: 0 auto; padding: calc(var(--header-h) + 64px) var(--edge) 96px; color: #fff; }
 .legal a { color: inherit; text-underline-offset: 5px; }
-.legal__back { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--mono); font-size: var(--micro); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; opacity: .8; }
-.legal__back:hover { opacity: 1; }
+.legal__back { display: inline-flex; align-items: center; min-height: 44px; padding: 0 17px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; font-family: var(--mono); font-size: var(--micro); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; opacity: .82; transition: opacity .3s ease, color .3s ease, background-color .3s ease, border-color .3s ease; }
+.legal__back:hover { opacity: 1; color: #000; border-color: #fff; background: #fff; }
 .legal h1 { margin: 28px 0 10px; font-family: var(--sans); font-size: clamp(32px, 4.2vw, 54px); font-weight: 700; letter-spacing: -.03em; line-height: 1.02; }
 .legal__meta { margin: 0 0 56px; font-family: var(--mono); font-size: var(--micro); letter-spacing: .14em; text-transform: uppercase; opacity: .72; }
 .legal h2 { margin: 44px 0 12px; font-family: var(--sans); font-size: clamp(17px, 1.8vw, 23px); font-weight: 600; letter-spacing: -.015em; line-height: 1.2; }
@@ -550,6 +548,7 @@ body.menu-open main { opacity: 0; pointer-events: none; }
    has to sit after the rules above: same specificity, so source order decides. */
 @media (hover: none) {
   .project:hover::after { transform: scaleX(0); }
+  .project:hover .project__link { color: inherit; border-color: rgba(255, 255, 255, .32); background: transparent; }
   .project:hover .project__number { opacity: .85; }
   .brand:hover svg { transform: none; }
 }

@@ -66,6 +66,13 @@ weight. Modak has one weight and no italic, and `font-synthesis` is off, so an
 | `RING_RADIUS` / `RING_LIFT` | stack carousel depth and row spacing, in `assets/js/main.js` |
 | `EASE` | how tightly the cursor ring follows, in `assets/js/cursor.js` |
 
+The nav capsule in `assets/js/nav.js` keeps one white blob behind whichever item is
+live. It follows the pointer over the nav and returns to the section you are
+actually in when you leave. The current section comes from an observer whose root
+is inset to a single line across the middle of the viewport, so a section is current
+exactly while it crosses that line: one callback per boundary, no measurement on
+every scroll frame, and no coordination with the scroll engine.
+
 ## Local development
 
 ```bash
